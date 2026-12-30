@@ -373,7 +373,7 @@ class NativeBcos3sdk:
         #bcos_sdk_decode_transaction_data_struct 将编码后的hex字符串解码为 bcos_sdk_c_transaction_data 交易结构体
         if hasattr(self.nativelib, 'bcos_sdk_decode_transaction_data_struct'):
             self.nativelib.bcos_sdk_decode_transaction_data_struct.argtypes = [c_char_p]
-            self.nativelib.bcos_sdk_decode_transaction_data_struct.restypes = POINTER(BcosTransactionDataCType)
+            self.nativelib.bcos_sdk_decode_transaction_data_struct.restype = POINTER(BcosTransactionDataCType)
             self.bcos_sdk_decode_transaction_data_struct = self.nativelib.bcos_sdk_decode_transaction_data_struct
         
         #bcos_sdk_calc_transaction_data_struct_hash 计算 bcos_sdk_c_transaction_data 交易结构体哈希
